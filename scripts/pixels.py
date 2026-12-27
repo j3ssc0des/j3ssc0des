@@ -1,4 +1,5 @@
 """A tiny pixel-art canvas that writes SVG, plus the font and sprites."""
+import random
 
 _FONT = """A7E1111117E B7F49494936 C3E41414122 D7F4141413E E7F49494941 F7F09090901 G3E41415173 H7F0808087F
 I00417F4100 J2040413F01 K7F08142241 L7F40404040 M7F021C027F N7F0408107F O3E4141413E P7F09090906 Q3E4151215E
@@ -139,20 +140,30 @@ def smoke(x, y):
     return "".join(f'<g class="smoke" style="animation-delay:-{d}s">{puff}</g>' for d in (0, 1.7, 3.4))
 
 
-def tree(c, x, base, blossom=True):
-    """A cherry tree in the pinks of Jessie's profile picture, or a plain green one."""
-    c.rect(x + 5, base - 7, 3, 7, "#80553c")
+def bush(c, x, base):
+    """Round green tree."""
+    c.rect(x + 5, base - 7, 3, 7, "#6d4a3a")
     for i, w in enumerate([5, 9, 11, 13, 13, 13, 11, 9]):
-        left, y = x + 6 - w // 2, base - 15 + i
-        if blossom:
-            c.rect(left, y, w, 1, "#c9899a" if i < 4 else "#a5667b", True)
-            for n in range(w):
-                spot = (n * 7 + i * 5) % 11
-                if spot in (0, 4):
-                    c.rect(left + n, y, 1, 1, "#e9c1b7" if spot else "#8d586c", True)
-        else:
-            c.rect(left, y, w, 1, "#6da35b" if i < 4 else "#568b4d")
-    return c
+        c.rect(x + 6 - w // 2, base - 15 + i, w, 1, "#5f9a63" if i < 4 else "#467a50")
+
+
+def pine(c, x, base, height=22):
+    c.rect(x + 5, base - 4, 3, 4, "#5a4038")
+    for i in range(height - 4):
+        w = 1 + 2 * (i % 6 // 2 + i // 5)
+        c.rect(x + 6 - w // 2, base - height + i, w, 1, "#2f6b5e" if i % 6 < 4 else "#24544c")
+
+
+def cherry(c, x, base):
+    """The one big cherry tree, in the pinks of Jessie's profile picture."""
+    rng, bark = random.Random(3), "#5a3a30"
+    c.rect(x + 15, base - 16, 5, 16, bark).rect(x + 13, base - 3, 9, 3, bark)
+    c.rect(x + 20, base - 20, 8, 3, bark).rect(x + 8, base - 15, 8, 3, bark)
+    for cx, cy, rx, ry in [(8, -20, 11, 7), (30, -24, 10, 7), (18, -31, 13, 8)]:
+        for dy in range(-ry, ry + 1):
+            for dx in range(-rx, rx + 1):
+                if (dx / rx) ** 2 + (dy / ry) ** 2 <= 1.05:
+                    c.rect(x + cx + dx, base + cy + dy, 1, 1, rng.choice(["#d295a2", "#c9899a", "#d295a2", "#b87488", "#eec7c4"]))
 
 
 def fence(c, x, y, w):

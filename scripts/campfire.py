@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-from pixels import ANIMALS, Canvas, animal, campfire, document, tree
+from pixels import ANIMALS, Canvas, animal, campfire, document, pine
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "visitors.json"
@@ -31,8 +31,8 @@ def join(visitors, title, user):
 def draw(visitors):
     rng, c = random.Random(8), Canvas()
     c.rect(0, 0, 300, 82, "#1f2450").rect(0, 18, 300, 64, "#2f4a48")
-    for x in range(-4, 300, 14):
-        tree(night := Canvas(True), x, 24, blossom=False)
+    for x in range(-4, 300, 12):
+        pine(night := Canvas(True), x, 25, 18 + x % 5)
         c.px.update({p: v for p, v in night.px.items() if 0 <= p[0] < 300})
     for _ in range(55):
         c.rect(rng.randint(0, 297), rng.randint(28, 80), 2, 1, "#3b5a52")

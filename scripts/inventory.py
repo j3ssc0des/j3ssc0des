@@ -26,8 +26,8 @@ ITEMS = {
 
 def draw(tool):
     """One tool per picture, so the row can wrap on phones and stay readable."""
-    c = Canvas().rect(0, 0, 40, 36, "#4a2b3a")
-    c.rect(8, 2, 24, 24, "#151833").rect(9, 3, 22, 22, "#c9899a").rect(11, 5, 18, 18, "#714457")
+    c = Canvas().rect(0, 0, 40, 36, "#55303f")
+    c.rect(8, 2, 24, 24, "#151833").rect(9, 3, 22, 22, "#e9a9b8").rect(11, 5, 18, 18, "#7d4d62")
     if tool["icon"] in ITEMS:
         rows = ITEMS[tool["icon"]]
         c.sprite(rows, 14, 14 - len(rows) // 2, COLORS)

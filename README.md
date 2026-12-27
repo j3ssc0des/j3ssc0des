@@ -12,8 +12,8 @@ Hi, I'm Jessie! I study Computer Information Systems at Baruch College.
 <!-- projects:start -->
 <p align="center">
 <a href="https://j3ssc0des.github.io/Environmental-Equity-In-NYC/"><img src="assets/place-1.svg" width="150" alt="Visit NYC Environmental Atlas"></a>
-<img src="assets/place-empty.svg" width="150" alt="An empty lot for a future project">
-<img src="assets/place-empty.svg" width="150" alt="An empty lot for a future project">
+<img src="assets/place-soon-1.svg" width="150" alt="Coming soon: a new project at the frog pond">
+<img src="assets/place-soon-2.svg" width="150" alt="Coming soon: a new project at the mushroom wood">
 </p>
 <!-- projects:end -->
 

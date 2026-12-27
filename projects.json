@@ -2,7 +2,7 @@
   {
     "name": "NYC Environmental Atlas",
     "label": "NYC ATLAS",
-    "icon": "skyline",
-    "url": "https://j3ssc0des.github.io/Environmental-Equity-In-NYC/"
+    "url": "https://j3ssc0des.github.io/Environmental-Equity-In-NYC/",
+    "scene": "skyline"
   }
 ]
