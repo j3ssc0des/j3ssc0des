@@ -1,0 +1,9 @@
+[
+  {"name": "Python", "icon": "snake"},
+  {"name": "SQL", "icon": "database"},
+  {"name": "pandas", "icon": "panda"},
+  {"name": "GeoPandas", "icon": "globe"},
+  {"name": "Folium", "icon": "map"},
+  {"name": "JavaScript", "icon": "JS"},
+  {"name": "HTML", "icon": "tag"}
+]

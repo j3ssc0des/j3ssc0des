@@ -1,0 +1,46 @@
+name: Join the campfire
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  join:
+    if: startsWith(github.event.issue.title, 'join:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Seat the visitor and save
+        env:
+          # Visitor-supplied text goes through env, never directly into the script
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Start over from the latest version if someone else joined at the same time
+          for attempt in 1 2 3 4 5; do
+            git fetch origin && git reset --hard @{u}
+            python3 scripts/campfire.py
+            git add visitors.json assets/campfire.svg
+            git diff --cached --quiet && exit 0
+            git commit -m "Seat a visitor at the campfire"
+            git push && exit 0
+            sleep $((attempt * 2))
+          done
+          exit 1
+      - name: Welcome the visitor
+        run: gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --comment "Welcome to the campfire! 🔥 You should show up on [the profile](https://github.com/$GITHUB_REPOSITORY_OWNER) in a few minutes."
+      - name: Explain if it didn't work
+        if: failure()
+        run: gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "not planned" --comment "That didn't work. Please pick a character on [the profile](https://github.com/$GITHUB_REPOSITORY_OWNER) and leave the issue title as it is."
