@@ -2,7 +2,7 @@
 
 Hi, I'm Jessie! I study Computer Information Systems at Baruch College.
 
-- 🌱 **Right now:** learning machine learning as a Break Through Tech fellow
+- 🌱 **Right now:** machine learning fellow at Break Through Tech
 - 🔨 **Building:** the NYC Environmental Atlas, a map of trees, heat, and flood vulnerability across the city
 - 📈 **Before this:** contributed to a live data benchmarking tool that turns SEC filings into 400+ metrics
 - 🤝 **Looking to collaborate on:** open data, sustainability, software, cybersecurity, and quant projects
